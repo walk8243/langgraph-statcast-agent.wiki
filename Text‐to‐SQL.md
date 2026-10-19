@@ -48,13 +48,13 @@ Text-to-SQL は「LLM にプロンプトを投げて SQL を書かせる」だ�
 
 ```mermaid
 flowchart TD
-    subgraph KnowledgeLayer ["1. 知識・RAG層 (Qdrant / Vanna.aiパターン)"]
+    subgraph KnowledgeLayer ["1. 知識・RAG層 (Qdrant)"]
         DDL["テーブル定義 (DDL)"]
         DOC["ドメイン知識・業務ルール"]
         SQL["サンプルクエリ (Few-shot)"]
     end
 
-    subgraph LLMLayer ["2. 推論・生成層 (Gemini / TextToSqlEngine)"]
+    subgraph LLMLayer ["2. 推論・生成層 (Gemini)"]
         Prompt["プロンプト合成 (厳格な制約付与)"]
         Fallback["モデルフォールバック機構"]
     end
